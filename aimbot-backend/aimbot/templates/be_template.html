@@ -2156,6 +2156,12 @@
                 </div>
               </div>
 
+              {# Long vertical adverts: with a single advert it stays in the news
+                 column as normal; with two or more, the last one moves into the
+                 sports column when the issue has a sports section. #}
+              {% set split_vertical_adverts = vertical_adverts|length > 1 and sports_stories|length > 0 %}
+              {% set news_vertical_adverts = vertical_adverts[:-1] if split_vertical_adverts else vertical_adverts %}
+
               <!-- NEWS STORIES WRAPPER -->
               <div
                 class="layout fixed-width stack"
@@ -2335,7 +2341,7 @@
                       width: calc(72200px - 12000%);
                     "
                   >
-                    {% for advert in vertical_adverts %}
+                    {% for advert in news_vertical_adverts %}
                     <div
                       style="
                         margin-left: 20px;
@@ -2787,7 +2793,68 @@
                       width: 320px;
                       width: calc(72200px - 12000%);
                     "
-                  ></div>
+                  >
+                    {% if split_vertical_adverts %}
+                    {% for advert in vertical_adverts[-1:] %}
+                    <div
+                      style="
+                        margin-left: 20px;
+                        margin-right: 20px;
+                        margin-top: 24px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 12px;
+                          font-style: normal;
+                          font-weight: normal;
+                          line-height: 19px;
+                          margin-bottom: 20px;
+                        "
+                        align="center"
+                      >
+                        <a
+                          style="
+                            text-decoration: underline;
+                            transition: opacity 0.1s ease-in;
+                            color: #27313c;
+                          "
+                          href="{{ advert.url }}"
+                          ><img
+                            style="
+                              border: 0;
+                              display: block;
+                              height: auto;
+                              width: 100%;
+                              max-width: 160px;
+                            "
+                            alt=""
+                            width="160"
+                            src="{{ advert.image_url }}"
+                        /></a>
+                      </div>
+                    </div>
+
+                    <div style="margin-left: 20px; margin-right: 20px">
+                      <div
+                        class="divider"
+                        style="
+                          display: block;
+                          font-size: 2px;
+                          line-height: 2px;
+                          margin-left: auto;
+                          margin-right: auto;
+                          width: 40px;
+                          background-color: #000;
+                          margin-bottom: 20px;
+                        "
+                      >
+                        &nbsp;
+                      </div>
+                    </div>
+                    {% endfor %}
+                    {% endif %}
+                  </div>
                   <!--[if mso]></td></tr></table><![endif]-->
                 </div>
               </div>
